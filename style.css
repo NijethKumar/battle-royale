@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --accent: #e8b84b;
+  --panel: rgba(9, 15, 20, .82);
+  --line: rgba(255,255,255,.22);
+  --muted: #aab4ba;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #111820; }
+body { font-family: 'Rajdhani', sans-serif; color: #fff; }
+#game-root, #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+#game-canvas { display: block; outline: none; }
+.hidden { display: none !important; }
+.loading { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; background: #101820; letter-spacing: .2em; color: var(--accent); }
+.screen { position: absolute; z-index: 10; inset: 0; display: grid; place-items: center; background: linear-gradient(90deg,rgba(4,10,14,.82),rgba(4,10,14,.25)), linear-gradient(0deg,rgba(4,10,14,.5),transparent); }
+.menu-panel { width: min(440px, calc(100vw - 36px)); padding: 42px; background: rgba(8,14,19,.88); border: 1px solid rgba(232,184,75,.45); box-shadow: 0 24px 90px #0009; clip-path: polygon(0 0, 100% 0, 100% 92%, 93% 100%, 0 100%); }
+.eyebrow { color: var(--accent); letter-spacing: .25em; font-size: 12px; font-weight: 700; }
+h1 { font: 900 clamp(56px, 9vw, 84px)/.78 'Barlow Condensed', sans-serif; letter-spacing: -.02em; margin: 24px 0 18px; }
+h1 span { color: var(--accent); }
+.subtitle { color: #c3cbd0; margin-bottom: 30px; }
+.primary-button { border: 0; padding: 14px 36px; background: var(--accent); color: #15191c; font: 800 18px 'Barlow Condensed',sans-serif; letter-spacing: .12em; cursor: pointer; transition: .2s; }
+.primary-button:hover { background: #ffd36d; transform: translateY(-2px); }
+.small-note { color: #859198; font-size: 12px; margin-top: 22px; letter-spacing: .08em; }
+.hud { position: absolute; inset: 0; pointer-events: none; text-shadow: 0 2px 4px #000; }
+.top-left { position: absolute; top: 22px; left: 24px; display: grid; gap: 7px; }
+.hud-chip { display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 5px 10px; background: var(--panel); border: 1px solid var(--line); font-size: 12px; letter-spacing: .12em; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #e74e43; box-shadow: 0 0 9px #e74e43; }
+.stat-line { font-size: 14px; letter-spacing: .12em; color: #cbd2d6; }
+.stat-line strong { color: white; margin-left: 8px; font-size: 19px; }
+.top-center { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); text-align: center; background: var(--panel); border: 1px solid var(--line); padding: 8px 22px; min-width: 210px; }
+#zone-message { font-weight: 700; color: var(--accent); letter-spacing: .15em; }
+#zone-timer { color: #d4dadd; font-size: 12px; letter-spacing: .1em; }
+.top-right { position: absolute; top: 18px; right: 20px; }
+.radar-frame { width: 150px; height: 150px; padding: 4px; border: 1px solid rgba(232,184,75,.7); background: rgba(4,10,13,.7); position: relative; }
+#minimap { width: 100%; height: 100%; }
+.radar-label { position: absolute; bottom: -19px; right: 0; font-size: 10px; letter-spacing: .15em; color: var(--accent); }
+.crosshair { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; transform: translate(-50%,-50%); opacity: .9; }
+.crosshair i, .crosshair b { position: absolute; background: white; box-shadow: 0 0 3px #000; }
+.crosshair i { width: 2px; height: 18px; left: 8px; }
+.crosshair b { width: 18px; height: 2px; top: 8px; }
+.bottom-left { position: absolute; bottom: 28px; left: 24px; width: min(255px, 30vw); }
+.medkit-card { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 8px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid #6fe38a; }
+.medkit-card.active { border-color: #6fe38a; box-shadow: 0 0 14px rgba(111,227,138,.35); }
+.medkit-card.depleted { opacity: .55; border-left-color: #77838a; }
+.medkit-cross { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 3px; background: #e23d3d; color: #fff; font: 900 15px/1 sans-serif; }
+.medkit-title { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #e8eff2; }
+.medkit-title strong { color: #6fe38a; margin-left: 4px; }
+.medkit-status { font-size: 10px; letter-spacing: .1em; color: var(--muted); }
+.key-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.32); color: var(--accent); font: 800 12px 'Barlow Condensed',sans-serif; letter-spacing: .06em; }
+.skills-bar { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.skill-card { display: flex; align-items: center; gap: 9px; min-width: 175px; padding: 7px 11px; background: var(--panel); border: 1px solid var(--line); border-bottom: 2px solid var(--accent); }
+.skill-card.active { border-color: #ffd36d; background: rgba(34,28,12,.88); box-shadow: 0 0 16px rgba(232,184,75,.35); }
+.skill-card.cooling { opacity: .72; border-bottom-color: #6b7780; }
+.skill-info { flex: 1; min-width: 0; }
+.skill-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; letter-spacing: .1em; }
+.skill-head strong { color: #fff; font-weight: 700; }
+.skill-head span { color: #6fe38a; font-weight: 700; font-size: 11px; }
+.skill-card.cooling .skill-head span { color: #e8b84b; }
+.skill-card.active .skill-head span { color: #ffd36d; }
+.skill-desc { font-size: 10px; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+.weapon-slots { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 4px; }
+.weapon-slot { padding: 2px 7px; font-size: 10px; letter-spacing: .1em; border: 1px solid var(--line); color: var(--muted); background: rgba(255,255,255,.04); }
+.weapon-slot.active { border-color: var(--accent); color: var(--accent); background: rgba(232,184,75,.14); }
+.weapon-slot.locked { opacity: .35; }
+.health-label { display: flex; justify-content: space-between; font-weight: 700; letter-spacing: .15em; }
+.health-track { height: 10px; background: #171e22; border: 1px solid #ffffff66; margin: 5px 0 8px; }
+#health-fill { height: 100%; width: 100%; background: linear-gradient(90deg,#a5c64c,#e4d45b); transition: width .15s; }
+.status-hint { color: #c2c9cd; font-size: 11px; letter-spacing: .08em; }
+.bottom-right { position: absolute; bottom: 25px; right: 25px; min-width: 170px; text-align: right; padding: 10px 15px; background: var(--panel); border-right: 3px solid var(--accent); }
+.weapon-name { color: var(--accent); font-weight: 700; letter-spacing: .14em; }
+.ammo { font: 700 35px 'Barlow Condensed',sans-serif; }
+.ammo span { color: #9da8ad; font-size: 19px; margin: 0 5px; }
+.ammo-caption { color: #aeb8bd; font-size: 10px; letter-spacing: .15em; }
+.pickup-prompt, .reload-message, .heal-message { position: absolute; left: 50%; bottom: 155px; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--accent); padding: 10px 18px; letter-spacing: .1em; white-space: nowrap; }
+.pickup-prompt b { color: var(--accent); }
+.reload-message, .heal-message { bottom: 105px; color: var(--accent); }
+.heal-message { border-color: #6fe38a; color: #6fe38a; }
+.result-panel { text-align: center; }
+.result-panel h2 { font: 900 54px 'Barlow Condensed',sans-serif; margin: 18px 0 6px; }
+#result-copy { color: #bdc6ca; margin-bottom: 24px; }
+.result-stats { display: flex; justify-content: space-between; padding: 12px 0; margin-bottom: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); letter-spacing: .15em; }
+.result-stats strong { color: var(--accent); font-size: 22px; }
+.controls-help { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 90%; color: #ffffffa8; font-size: 10px; letter-spacing: .1em; pointer-events: none; }
+@media (max-width: 820px) {
+  .skills-bar { bottom: 110px; }
+  .skill-card { min-width: 145px; padding: 6px 8px; }
+  .skill-desc { display: none; }
+}
+@media (max-width: 650px) {
+  .top-center { top: 165px; }
+  .radar-frame { width: 105px; height: 105px; }
+  .bottom-left { bottom: 55px; width: 46vw; }
+  .skills-bar { bottom: 135px; }
+  .controls-help { display: none; }
+  .menu-panel { padding: 28px; }
+}

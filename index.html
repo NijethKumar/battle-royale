@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111820">
+  <title>Battle Royale: Last Survivor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <div id="loading" class="loading">INITIALIZING BATTLEFIELD…</div>
+    <canvas id="game-canvas" aria-label="3D Battle Royale game"></canvas>
+
+    <section id="start-screen" class="screen">
+      <div class="menu-panel">
+        <p class="eyebrow">SURVIVE • LOOT • OUTLAST</p>
+        <h1>LAST<br><span>SURVIVOR</span></h1>
+        <p class="subtitle">A procedural battle royale prototype</p>
+        <button id="start-button" class="primary-button">DEPLOY</button>
+        <p class="small-note">15 hostile operators • One winner</p>
+      </div>
+    </section>
+
+    <div id="hud" class="hud hidden">
+      <div class="top-left">
+        <div class="hud-chip"><span class="dot"></span> MATCH LIVE</div>
+        <div class="stat-line">ALIVE <strong id="alive-count">16</strong></div>
+        <div class="stat-line">KILLS <strong id="kill-count">0</strong></div>
+      </div>
+
+      <div class="top-center">
+        <div id="zone-message">SAFE ZONE</div>
+        <div id="zone-timer">ZONE SHRINKS IN 90</div>
+      </div>
+
+      <div class="top-right">
+        <div class="radar-frame">
+          <canvas id="minimap" width="180" height="180"></canvas>
+          <span class="radar-label">TACTICAL MAP</span>
+        </div>
+      </div>
+
+      <div class="crosshair" id="crosshair"><i></i><b></b></div>
+
+      <div class="bottom-left">
+        <div class="medkit-card" id="medkit-card">
+          <span class="key-badge">H</span>
+          <span class="medkit-cross">+</span>
+          <div class="medkit-meta">
+            <div class="medkit-title">MEDI KIT <strong id="medkit-count">1/5</strong></div>
+            <div class="medkit-status" id="medkit-status">FULL HP</div>
+          </div>
+        </div>
+        <div class="health-label"><span>HEALTH</span><strong id="health-value">100</strong></div>
+        <div class="health-track"><div id="health-fill"></div></div>
+        <div class="status-hint" id="status-hint">WASD MOVE · SHIFT SPRINT · SPACE JUMP · H MEDI KIT</div>
+      </div>
+
+      <div class="skills-bar">
+        <div class="skill-card" id="skill-q-card">
+          <span class="key-badge">Q</span>
+          <div class="skill-info">
+            <div class="skill-head"><strong id="skill-q-name">OVERDRIVE</strong><span id="skill-q-state">READY</span></div>
+            <div class="skill-desc" id="skill-q-desc">2x Fire Rate · Free Mag</div>
+          </div>
+        </div>
+        <div class="skill-card" id="skill-e-card">
+          <span class="key-badge">E</span>
+          <div class="skill-info">
+            <div class="skill-head"><strong id="skill-e-name">FRAG BLAST</strong><span id="skill-e-state">READY</span></div>
+            <div class="skill-desc" id="skill-e-desc">55 Splash Damage</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-right">
+        <div class="weapon-slots">
+          <span class="weapon-slot active" id="slot-rifle"><b>1</b> AR</span>
+          <span class="weapon-slot locked" id="slot-sniper"><b>2</b> SNIPER</span>
+        </div>
+        <div class="weapon-name" id="weapon-name">ASSAULT RIFLE</div>
+        <div class="ammo"><strong id="ammo-current">30</strong><span>/</span><span id="ammo-reserve">120</span></div>
+        <div class="ammo-caption">MAGAZINE / RESERVE</div>
+      </div>
+
+      <div id="pickup-prompt" class="pickup-prompt hidden">PRESS <b>F</b> TO PICK UP</div>
+      <div id="reload-message" class="reload-message hidden">RELOADING…</div>
+      <div id="heal-message" class="heal-message hidden">USING MEDI KIT…</div>
+    </div>
+
+    <section id="end-screen" class="screen hidden">
+      <div class="menu-panel result-panel">
+        <p class="eyebrow" id="result-eyebrow">MATCH COMPLETE</p>
+        <h2 id="result-title">GAME OVER</h2>
+        <p id="result-copy">You were eliminated.</p>
+        <div class="result-stats"><span>KILLS</span><strong id="final-kills">0</strong></div>
+        <button id="restart-button" class="primary-button">PLAY AGAIN</button>
+      </div>
+    </section>
+
+    <div class="controls-help">
+      <span>WASD MOVE</span><span>SHIFT SPRINT</span><span>SPACE JUMP</span>
+      <span>1/2 WEAPON</span><span>Q/E SKILLS</span><span>H MEDI KIT</span>
+      <span>R RELOAD</span><span>F PICKUP</span><span>RMB AIM</span><span>LMB FIRE</span>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
